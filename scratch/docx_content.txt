@@ -1,0 +1,301 @@
+LAPORAN PROJECT TUGAS AKHIR
+SULUH - PLATFORM ROADMAP KARIR PERSONAL INDONESIA
+Mata Kuliah:
+Pemrograman
+ API
+Oleh:
+Kelompok ....:
+Nama Mahasiswa 1 (NIM)
+Nama Mahasiswa 2 (NIM)
+Nama Mahasiswa 3 (NIM)
+Nama 
+Mahasiswa
+ 3 (NIM)
+PROGRAM STUDI D4 MANAJEMEN INFORMATIKA
+FAKULTAS VOKASI
+UNIVERSITAS NEGERI SURABAYA
+2026
+KATA PENGANTAR
+Puji syukur kehadirat Allah SWT karena atas rahmat dan karunia-Nya laporan Project Tugas Akhir mata kuliah Pemrograman Web Lanjut ini dapat diselesaikan. Laporan ini disusun sebagai bagian dari tugas akhir semester dan juga sebagai catatan atas proses analisis serta pengembangan aplikasi Suluh.
+Laporan ini membahas aplikasi Suluh, sebuah platform roadmap karir personal Indonesia yang membantu pengguna membaca potensi diri, memilih arah karir, menyusun roadmap pembelajaran, dan memantau kesiapan karirnya. Uraian dalam laporan ini disusun dari dokumen kebutuhan sistem dan hasil penelaahan terhadap route, controller, middleware, policy, model, migration, repository, service, dan view pada proyek.
+Penulis menyadari bahwa laporan ini masih punya kekurangan, baik pada isi maupun susunannya. Karena itu, penulis sangat terbuka terhadap kritik dan saran yang bisa dipakai untuk memperbaiki laporan ini di kemudian hari.
+Penulis juga mengucapkan terima kasih kepada pihak-pihak yang telah membantu selama proses penyusunan laporan ini, khususnya kepada:
+Allah SWT atas segala rahmat dan kemudahan yang diberikan.
+Orang tua yang selalu memberikan doa dan dukungan.
+Dosen pengampu mata kuliah Pemrograman Web Lanjut.
+Seluruh anggota kelompok yang telah bekerja sama dalam pengembangan project Suluh.
+Semua pihak yang telah membantu secara langsung maupun tidak langsung.
+Semoga laporan ini memberi manfaat dan menambah wawasan tentang pengembangan aplikasi web, autentikasi API, pengelolaan data, dan perancangan basis data pada platform roadmap karir.
+...................., Juni 2026
+Penulis
+DAFTAR ISI
+BAB I
+LATAR BELAKANG APLIKASI
+1.1 Permasalahan atau Kebutuhan yang Melatarbelakangi
+Indonesia masih punya jarak yang cukup lebar antara apa yang dipelajari di kampus dan apa yang dicari industri. Mahasiswa, fresh graduate, maupun pekerja yang ingin pindah jalur sering menemukan informasi karir di banyak tempat, tetapi tidak punya peta yang benar-benar personal untuk melihat pilihan, kemampuan yang sudah dimiliki, dan skill yang masih perlu dikejar.
+Kebutuhan yang dijawab Suluh dapat diringkas ke empat hal. Pengguna sering memilih karir karena tren atau tekanan sosial, bukan karena potensi diri. Roadmap yang tersedia juga cenderung generik dan sering mengabaikan skill yang sudah mereka kuasai. Di sisi lain, pindah arah karir masih sering dianggap sebagai kegagalan, padahal banyak orang justru belajar dari proses itu. Platform karir yang ada juga jarang bisa menunjukkan dampaknya secara jelas.
+Kebutuhan itu bertemu dengan isu privasi. Data kepribadian, hasil asesmen, riwayat progres, dan keputusan pivot termasuk data yang sensitif. Karena itu, Suluh dirancang dengan prinsip data minimization, pseudonymization, enkripsi data sensitif, akses berbasis peran, dan hak ekspor data bagi pengguna.
+1.2 Tujuan Dibuatnya Aplikasi
+1. Membantu pengguna membaca kecenderungan minat dan kepribadian kerja lewat asesmen RIASEC dan Big Five.
+2. Menampilkan tiga rekomendasi karir yang disertai persentase kecocokan dan alasan yang lebih personal.
+3. Menyusun roadmap pembelajaran bertingkat, dari beginner sampai advanced, sesuai karir yang dipilih.
+4. Membantu pengguna melihat kesiapan karir melalui progress tracker dan Career Readiness Score (CRS).
+5. Memberi ruang pivot karir tanpa menghapus pengakuan atas skill yang sudah selesai dikerjakan.
+6. Menampilkan statistik dampak agregat tanpa membuka data individual pengguna.
+7. Menjaga portabilitas data lewat ekspor PDF dan JSON, sekaligus tetap mengatur akses berdasarkan peran.
+1.3 Sasaran Pengguna Aplikasi
+Sasaran Pengguna
+Kebutuhan dan Manfaat
+Pelajar SMA/SMK
+Mengeksplorasi pilihan karir ketika gambaran dunia kerja masih belum jelas dan butuh arahan awal.
+Mahasiswa
+Membaca kecocokan minat, melihat skill gap, dan menyusun langkah belajar yang lebih terarah.
+Fresh graduate
+Menghubungkan hasil asesmen dengan kebutuhan industri supaya arah masuk kerja lebih realistis.
+Pekerja yang ingin pivot
+Menilai skill yang sudah dimiliki, lalu menyusun langkah pindah arah karir tanpa kehilangan jejak belajar.
+Pencari kerja
+Memahami posisi diri di pasar kerja dan menentukan skill yang perlu dikejar lebih dulu.
+BAB II
+FITUR-FITUR APLIKASI
+2.1 Daftar Fitur Utama dan Penjelasannya
+Fitur
+Penjelasan
+Onboarding kontekstual
+Mengumpulkan informasi pendidikan, jurusan, kampus, pengalaman, provinsi, dan kesiapan eksplorasi untuk membentuk konteks pengguna.
+Asesmen RIASEC dan Big Five
+Menyajikan pertanyaan skenario, skala, dan refleksi untuk menghasilkan skor enam dimensi RIASEC dan lima trait Big Five.
+Scoring dan rekomendasi karir
+Membandingkan profil pengguna dengan profil karir, lalu menampilkan tiga pilihan teratas. Keputusan akhir tetap berada pada pengguna.
+Narasi berbasis LLM
+Menghasilkan penjelasan rekomendasi, refleksi pivot, milestone, atau insight transfer skill. Hasil disimpan di cache berdasarkan hash profil.
+Dynamic Roadmap Generator
+Menyusun urutan skill beginner, intermediate, dan advanced lengkap dengan estimasi waktu dan sumber belajar.
+Progress Tracker dan CRS
+Mencatat status not_started, learning, in_progress, atau done lalu menghitung kesiapan karir dari penyelesaian skill.
+Skill Gap Analysis
+Membandingkan skill yang sudah dikuasai dengan kebutuhan karir untuk menyusun prioritas belajar.
+Validasi skill
+Menyediakan skenario, refleksi, atau pengamatan perilaku sebagai enrichment, bukan sebagai penghalang lulus atau gagal.
+Pivot dan arsip roadmap
+Mengarsipkan roadmap lama, menyimpan refleksi, memilih karir baru, dan mempertahankan skill yang masih relevan.
+Dashboard mentor dan institusi
+Mentor memberi feedback, sementara institusi melihat metrik agregat yang disaring sesuai kampus dan API Key.
+Dashboard admin
+Menampilkan statistik sekaligus menyediakan pengelolaan karir, pertanyaan asesmen, pengguna, dan proposal etika.
+Public Impact Dashboard
+Menampilkan statistik dampak agregat tanpa login dan tanpa menampilkan data individual.
+Survei longitudinal
+Mengumpulkan dampak pada bulan ke-3 dan ke-6 dengan CRS sebelum dan sesudah.
+Ekspor data
+Memberikan data pengguna dalam format JSON dan ringkasan perjalanan dalam PDF.
+Profil publik dan notifikasi
+Menyediakan profil opsional, avatar, username publik, serta notifikasi progres yang kontekstual.
+Chatbot karir
+Melayani konsultasi kontekstual tentang skill, wawancara, dan persiapan karir lewat layanan LLM.
+2.2 Fitur Autentikasi
+Arsitektur autentikasinya dipisah berdasarkan jenis klien. Web memakai guard session, sedangkan API memakai guard JWT. Login Google disediakan lewat Laravel Socialite. Endpoint login API dilindungi middleware BasicAuth untuk memvalidasi email dan kata sandi sebelum sistem menerbitkan JWT. Endpoint katalog karir, dampak, dan riset memakai header X-API-KEY.
+Mekanisme
+Penggunaan
+Implementasi
+Session web
+Login halaman web dan pemeliharaan sesi pengguna.
+Guard web, auth()->attempt(), regenerasi session, dan invalidasi session saat logout.
+Google OAuth
+Alternatif login web.
+Laravel Socialite; akun dicari lewat google_id atau email.
+JWT Bearer
+Akses endpoint data pribadi pada /api/v1.
+Guard api dengan driver jwt dan paket php-open-source-saver/jwt-auth.
+Basic Auth
+Khusus pertukaran kredensial menjadi JWT pada login API.
+Middleware membaca header Authorization: Basic dan memakai Auth::once.
+API Key
+Akses katalog, impact, dan research API.
+Master key dari konfigurasi atau key milik akun institution pada header X-API-KEY.
+2.3 Fitur Otorisasi
+Otorisasi diterapkan pada dua tingkat. Pertama, middleware role membatasi kelompok route admin, mentor, dan institution. Kedua, policy membatasi akses terhadap resource berdasarkan kepemilikan. AssessmentPolicy, RoadmapPolicy, dan ProgressPolicy memastikan data hanya bisa dilihat atau diubah oleh pemiliknya. AdminPolicy mengandalkan status administrator. Gate view-public-impact selalu terbuka, sedangkan gate manage-mentee masih bertanda TODO dan mengembalikan false karena tabel penugasan mentor belum dibuat.
+Peran
+Hak Akses Utama
+Pembatasan
+Guest
+Landing page, impact, sunset policy, API docs, login, registrasi, dan profil publik.
+Tidak dapat mengakses data pribadi atau dashboard internal.
+User/Mentee
+Onboarding, asesmen, pilihan karir, roadmap, progress, validasi, pivot, survei, notifikasi, profil, dan ekspor.
+Policy membatasi assessment, progress, dan arsip hanya untuk pemilik.
+Mentor
+Dashboard mentor, detail mentee, dan pemberian feedback.
+Route dilindungi middleware mentor; mekanisme assignment formal masih belum tersedia.
+Institution
+Dashboard agregat serta generate/revoke API Key.
+Route dilindungi middleware institution; data individual tidak menjadi hak institusi.
+Admin
+Dashboard dan manajemen konten/pengguna/etika.
+Tidak dapat menghapus diri sendiri atau akun administrator lain melalui controller.
+2.4 Fitur CRUD Entitas Utama
+CRUD pada Suluh tidak semuanya berbentuk pengelolaan administratif biasa. Sebagian entitas muncul lewat alur domain, misalnya hasil asesmen dibuat saat submit, progres diperbarui pengguna, dan arsip dibuat saat pivot. Tabel berikut menjelaskan apa yang bisa terjadi pada setiap entitas di kolom Create, Read, Update, dan Delete.
+Entitas
+Create
+Read
+Update
+Delete
+Users
+Akun baru dibuat saat registrasi atau saat admin menambahkan pengguna.
+Profil, role, dan data dasar pengguna dapat dibaca oleh pemilik atau admin.
+Profil, role, dan data akun bisa diperbarui sesuai hak akses.
+Akun bisa dihapus oleh admin, kecuali akun administrator dan akun aktif milik sendiri.
+Careers
+Katalog karir ditambahkan oleh admin saat ada profesi baru yang perlu ditampilkan.
+Daftar karir dapat dibaca oleh pengguna, mentor, institusi, dan admin.
+Detail karir seperti deskripsi, kode RIASEC, dan standar industri bisa diperbarui.
+Karir tidak dihapus secara fisik; statusnya dinonaktifkan agar data historis tetap aman.
+Skills
+Skill dibuat saat roadmap disusun, baik dari data awal maupun dari generator dinamis.
+Skill dapat dibaca untuk melihat urutan belajar, level, estimasi jam, dan resource.
+Urutan, resource, validasi, atau estimasi waktu belajar bisa diperbarui bila roadmap berubah.
+Skill biasanya tidak dihapus langsung karena menjadi bagian dari struktur roadmap.
+Assessment Questions
+Pertanyaan asesmen ditambahkan saat bank soal disiapkan atau diperbarui admin.
+Soal, tipe pertanyaan, bobot, dan kategorinya dapat dibaca saat asesmen berjalan.
+Prompt, opsi, bobot, dan status aktif soal bisa diperbarui oleh admin.
+Soal dinonaktifkan agar riwayat asesmen lama tetap bisa ditelusuri.
+Assessment Results
+Hasil asesmen dibuat ketika pengguna mengirim jawaban tes.
+Skor, rekomendasi karir, CRS, dan karir pilihan dapat dibaca oleh pemilik hasil.
+Hasil bisa diperbarui bila pengguna mengubah pilihan karir atau sistem menghitung ulang skor.
+Hasil asesmen umumnya tidak dihapus karena menjadi bagian dari riwayat perjalanan pengguna.
+User Progress
+Catatan progres dibuat saat pengguna mulai mengerjakan skill tertentu.
+Status pengerjaan skill dapat dibaca untuk melihat perkembangan belajar pengguna.
+Status skill seperti learning, in_progress, dan done bisa diperbarui dari waktu ke waktu.
+Catatan progres bisa dihapus bersama akun pengguna atau lewat pengelolaan data tertentu.
+Roadmap Archives
+Arsip roadmap dibuat saat pengguna melakukan pivot karir.
+Snapshot roadmap lama dan refleksinya dapat dibaca untuk melihat perjalanan sebelumnya.
+Isi arsip bisa dilengkapi dengan ringkasan atau catatan tambahan bila diperlukan.
+Arsip biasanya dipertahankan agar riwayat pivot tetap utuh.
+Impact Surveys
+Survei dampak dibuat saat pengukuran bulan ketiga atau keenam dikirim ke pengguna.
+Jawaban survei dan perubahan CRS dapat dibaca untuk melihat dampak penggunaan aplikasi.
+Jawaban survei bisa diperbaiki selama periode pengisian masih dibuka.
+Survei bisa dihapus mengikuti kebijakan data atau penghapusan akun pengguna.
+Mentor Feedback
+Feedback dibuat ketika mentor memberi catatan untuk pengguna atau arsip roadmap.
+Isi feedback dapat dibaca oleh pengguna terkait dan mentor yang memberi masukan.
+Feedback bisa diperbarui bila mentor ingin menambahkan atau memperjelas catatan.
+Feedback dapat dihapus oleh pemberi atau oleh admin bila diperlukan.
+Context Scores
+Skor konteks dibuat otomatis dari data onboarding dan perilaku pengguna.
+Nilai dan level konteks dapat dibaca oleh sistem untuk menyesuaikan pengalaman pengguna.
+Skor konteks diperbarui otomatis saat faktor baru masuk ke sistem.
+Skor lama bisa dihapus bila profil pengguna di-reset atau datanya dibersihkan.
+LLM Narrative Cache
+Narasi disimpan saat sistem selesai menghasilkan teks rekomendasi atau refleksi.
+Narasi cache dapat dibaca kembali tanpa memanggil model bahasa yang sama.
+Isi cache diperbarui jika profil pengguna berubah dan narasi perlu dibuat ulang.
+Cache lama dapat dihapus ketika sudah tidak relevan atau saat data dibersihkan.
+Ethics Decisions
+Proposal etika dibuat oleh admin ketika ada 
+topik penggunaan data yang perlu divoting.
+Proposal etika dan hasil voting dapat 
+dibaca oleh pengguna.
+Status proposal dan hasil suara bisa 
+diperbarui sesuai proses pengambilan keputusan.
+Proposal etika bisa dihapus jika batal 
+dilanjutkan atau diganti proposal baru.
+BAB III
+ENTITY RELATIONSHIP DIAGRAM (ERD)
+3.1 Dasar Penyusunan ERD
+ERD yang dipakai di bagian ini mengikuti diagram database terbaru. Fokusnya tetap pada alur data utama Suluh, mulai dari pengguna, karir, asesmen, sampai progres belajar. Di sisi kanan, diagram juga menampilkan tabel pendukung yang bekerja di belakang layar, seperti sesi, cache, antrian, notifikasi, dan migrasi.
+Gambar 3.1 Entity Relationship Diagram Suluh berdasarkan diagram database terbaru
+3.2 Relasi Antar Tabel
+Relasi
+Jenis Relasi
+Deskripsi
+users to careers
+many to one
+Satu pengguna hanya punya satu karir aktif, sementara satu karir bisa dipilih banyak pengguna.
+careers to skills
+one to many
+Satu karir memiliki banyak skill yang disusun dalam roadmap.
+users to assessment_results
+one to many
+Satu pengguna bisa menyimpan lebih dari satu hasil asesmen.
+users to user_progress
+one to many
+Satu pengguna bisa memiliki banyak catatan progres belajar.
+skills to user_progress
+one to many
+Satu skill dapat muncul pada banyak catatan progres pengguna.
+users to 
+skill_validations
+one to many
+Satu pengguna dapat memiliki banyak catatan 
+validasi skill.
+skills to skill_validations
+one to many
+Satu skill dapat divalidasi lebih dari satu kali.
+users to roadmap_archives
+one to many
+Satu pengguna bisa memiliki beberapa arsip roadmap saat melakukan pivot.
+careers to roadmap_archives
+one to many
+Setiap arsip roadmap merujuk pada karir lama yang pernah dipilih.
+users to impact_surveys
+one to many
+Satu pengguna bisa mengisi survei dampak tiga bulan dan enam bulan.
+users to llm_narrative_caches
+one to many
+Narasi LLM disimpan per pengguna dan per jenis narasi.
+users to mentor_feedback
+one to many
+Satu mentor dapat memberi banyak feedback kepada pengguna.
+roadmap_archives to mentor_feedback
+one to many
+Feedback bisa merujuk ke satu arsip roadmap tertentu.
+users to context_scores
+one to one
+Satu pengguna hanya punya satu skor konteks aktif.
+standalone support tables
+supporting tables
+sessions, cache, jobs, notifications, password_reset_tokens, migrations, dan cache_locks mendukung aplikasi di belakang layar.
+3.3 Deskripsi Entitas
+Entitas
+Deskripsi
+users
+Tabel pusat yang menyimpan identitas, akun, profil, karir aktif, dan pengaturan publik pengguna.
+assessment_questions
+Bank soal untuk asesmen. Pertanyaan disimpan terpisah supaya bisa dipakai ulang.
+careers
+Daftar karir yang menjadi dasar rekomendasi, pilihan pengguna, dan penyusunan roadmap.
+skills
+Skill yang dibutuhkan tiap karir, lengkap dengan level, resource, estimasi jam, dan urutan.
+user_progress
+Catatan kemajuan belajar pengguna pada skill tertentu, termasuk status dan waktu pengerjaan.
+skill_validations
+Catatan validasi skill yang bisa berupa scenario, reflection, atau behavior.
+assessment_results
+Hasil skor RIASEC dan Big Five, pilihan karir, dan CRS 
+pengguna.
+context_scores
+Skor konteks yang dipakai sistem untuk menyesuaikan pengalaman pengguna.
+impact_surveys
+Survei dampak tiga bulan dan enam bulan untuk melihat perubahan nyata pada pengguna.
+llm_narrative_caches
+Cache narasi yang dihasilkan AI agar teks yang sama tidak dihitung ulang terus-menerus.
+roadmap_archives
+Arsip perjalanan ketika pengguna berpindah arah karir atau menyimpan roadmap lama.
+mentor_feedback
+Catatan masukan dari mentor untuk pengguna atau untuk arsip roadmap tertentu.
+ethics_decisions
+Proposal etika dan hasil voting terkait penggunaan data atau keputusan transparansi.
+system/framework tables
+Tabel pendukung Laravel seperti sessions, cache, jobs, notifications, password_reset_tokens, migrations, dan cache_locks.
+Bagian ini merangkum entitas yang paling dekat dengan fitur utama. Urutannya dimulai dari tabel inti, lalu bergerak ke tabel pendukung yang menjaga aplikasi tetap jalan di belakang layar.
+3.4 Catatan Konsistensi Desain dan Implementasi
+Tabel inti proyek masih berputar di sekitar users. Dari tabel ini, pengguna tersambung ke hasil asesmen, progres belajar, arsip roadmap, survei dampak, skor konteks, validasi skill, feedback mentor, dan cache narasi.
+Di sisi lain, careers menjadi titik awal untuk membangun roadmap. Satu karir punya banyak skills, dan dari sana sistem bisa menyusun urutan belajar yang lebih masuk akal.
+Tabel user_progress dan skill_validations sama-sama menjembatani pengguna dan skill. Bedanya, user_progress dipakai untuk mencatat perkembangan belajar, sedangkan skill_validations dipakai untuk mencatat hasil validasi skill yang pernah dilakukan.
+Tabel assessment_questions menjadi bank soal. Soal disimpan terpisah dari hasil, supaya pertanyaan bisa dipakai ulang dan riwayat asesmen tetap bersih.
+Tabel system dan framework, seperti sessions, cache, jobs, notifications, password_reset_tokens, migrations, dan cache_locks, tidak masuk ke inti domain. Tabel-tabel ini hanya menopang proses di belakang layar.

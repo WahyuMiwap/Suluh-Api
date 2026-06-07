@@ -1,0 +1,45 @@
+Folder: 🔥 Tahap 1: Smoke — Scramble Docs
+  - SWG-01: GET /docs/api.json
+Folder: 🔐 Tahap 2: Auth Flow
+  - AUTH-01: POST /auth/register (valid)
+  - AUTH-02: POST /auth/register (invalid — duplicate email)
+  - AUTH-03: POST /auth/login (valid — Basic Auth)
+  - AUTH-04: POST /auth/login (no auth — 401)
+  - AUTH-05: POST /auth/logout
+Folder: 👤 Tahap 3: User Profile + State
+  - USR-01: GET /me/state
+  - USR-02: GET /user/profile
+  - USR-03: GET /user/profile (no auth — 401)
+  - USR-04: PUT /user/profile
+  - USR-05: GET /me/onboarding (current data)
+Folder: 📋 Tahap 4: Onboarding
+  - ONB-01: PUT /me/onboarding (incomplete — 422)
+  - ONB-02: PUT /me/onboarding (complete — 200)
+Folder: 📊 Tahap 5: Assessment
+  - ASM-01: POST /assessment/submit
+  - ASM-02: GET /assessments/latest
+  - ASM-03: GET /assessments/latest/recommendations
+  - ASM-04: POST /assessment/submit (no auth — 401)
+Folder: 🎯 Tahap 6: Career Selection
+  - CAR-01: GET /careers/{career_id} (JWT)
+  - CAR-02: PUT /me/career-selection
+Folder: 🗺️ Tahap 7: Roadmap — Progress — Pivot — Export
+  - RMP-01: GET /roadmap/current
+  - RMP-02: PATCH /progress/update (valid)
+  - RMP-03: PATCH /progress/update (invalid — 422)
+  - RMP-04: GET /progress/summary
+  - RMP-05: GET /skill-gap
+  - RMP-06: POST /roadmap/pivot
+  - RMP-07: GET /export/json
+  - RMP-08: GET /export/pdf
+Folder: 🔑 Tahap 8: API Key Public
+  - KEY-01: GET /careers (with valid key)
+  - KEY-02: GET /careers (no key — 401)
+  - KEY-03: GET /careers (wrong key — 401)
+  - KEY-04: GET /impact/public
+Folder: 📈 Tahap 9: Research API
+  - RSR-01: GET /research/summary
+  - RSR-02: GET /research/career-distribution
+  - RSR-03: GET /research/crs-trend
+  - RSR-04: GET /research/pivot-analysis
+  - RSR-05: GET /research/summary (no key — 401)
