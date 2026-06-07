@@ -4,6 +4,13 @@
 
 Proyek ini dibuat untuk memenuhi Tugas Akhir / Ujian Akhir Semester (UAS) mata kuliah **Pemrograman Web Lanjut / Pemrograman API**.
 
+**DISUSUN OLEH:**
+
+1. **Muhammad Wahyu Firmansyah** (24091397035)
+2. **Muhammad Rifat Fawaz** (24091397039)
+3. **Raditya Dinantara Yudha** (24091397057)
+4. **M. Fikkan El Haq** (24091397058)
+
 ---
 
 ## ✨ Fitur Utama (Features)
